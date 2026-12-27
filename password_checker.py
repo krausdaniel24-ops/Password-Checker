@@ -2,68 +2,81 @@
 
 
 def check(password):
-    """Checks if the password is safe, returns True of False."""
+    """Checks the password and prints what is missing."""
 
-    # Length Check
+    missing = []
+
+    # At least 10 characters
     if len(password) < 10:
-        return False
-    # 'abc' or '123' Check
+        missing.append("Zu kurz")
+
+    # No simple patterns
     if "abc" in password or "123" in password:
-        return False
+        missing.append("Keine offensichtlichen Kombinationen verwenden")
     
-    # Min. 3 Int in the password
+    # At least 3 digits
     count1 = 0
     for i in password:
         if i.isdigit():
             count1 = count1 + 1
     if count1 < 3: 
-        return False
+        missing.append("Mind. 3 Zahlen erforderlich")
     
-    # Min. 5 String in the password
+    # At least 5 letters
     count2 = 0
     for i in password:
         if i.isalpha():
             count2 = count2 + 1
     if count2 < 5:
-        return False
+        missing.append("Mind. 5 Buchstaben erforderlich")
     
-    # Min. 1 big string
+   # At least 1 uppercase letter
     count3 = 0
     for i in password:
         if i.isupper():
             count3 = count3 + 1
     if count3 < 1:
-        return False
+        missing.append("Mind. 1 Groß-Buchstabe erforderlich")
     
-    # Min. 1 small string
+    # At least 1 lowercase letter
     count4 = 0
     for i in password:
         if i.islower():
             count4 = count4 + 1
     if count4 < 1:
-        return False
+        missing.append("Mind. 1 Klein-Buchstabe erforderlich")
     
-    # Min. 1 (Sonderzeichen)
+    # At least 1 special character
     count5 = 0
     for i in password:
         if not i.isalnum():
             count5 = count5 + 1
     if count5 < 1:  
-        return False
+        missing.append("Mind. 1 Sonderzeichen erforderlich")
     
-    # No (Leerzeichen)
+    # No spaces
     for i in password:
         if i == " ":
-            return False
+            missing.append("Leerzeichen verboten")
+            break
     
+    # Show what is missing
+    for i in missing:
+        print("-", i)
 
-    return True
+    # Show the security-level
+    if len(missing) == 0:
+        print("Level: Sehr Stark!")
 
+    elif len(missing) < 3:
+        print("Level: Stark!")
+
+    elif len(missing) <= 4:
+        print("Level: Schwach!")
+
+    else:
+        print("Level: Sehr Schwach!")
+
+# Ask for the password
 password = input("Geben sie das Passwort ein, welches sie überprüfen möchten. \nPassword-Eingabe:")
-
-# A print for the user
-if check(password):
-    print("Ihr Passwort ist sicher!")
-
-else:
-    print("Ihr Passwort ist nicht sicher genug!")
+check(password)
