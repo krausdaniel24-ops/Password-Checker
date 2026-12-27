@@ -60,4 +60,10 @@ def check(password):
     return True
 
 password = input("Geben sie das Passwort ein, welches sie überprüfen möchten. \nPassword-Eingabe:")
-print(check(password))
+
+# A print for the user
+if check(password):
+    print("Ihr Passwort ist sicher!")
+
+else:
+    print("Ihr Passwort ist nicht sicher genug!")
